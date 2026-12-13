@@ -32,6 +32,14 @@ NEON_COLORS = [
     ("Blanco", "#FFFFFF"),
 ]
 
+FPS_POSITIONS = [
+    ("Superior derecha", "superior-derecha"),
+    ("Superior izquierda", "superior-izquierda"),
+    ("Inferior derecha", "inferior-derecha"),
+    ("Inferior izquierda", "inferior-izquierda"),
+    ("Junto a la mira", "centro"),
+]
+
 
 @dataclass
 class Settings:
@@ -46,6 +54,9 @@ class Settings:
     outline: bool = True
     visible: bool = True
     screen: int = 0
+    theme: str = "opencode"
+    show_fps: bool = True
+    fps_position: str = "superior-derecha"
 
     @classmethod
     def load(cls) -> "Settings":

@@ -152,12 +152,12 @@
   <div class="envoltura capa">
     <div class="marca"><img src="assets/mira.png" alt="">Mira · para Windows</div>
     <h1>Tu <span>mira</span>, siempre<br>en el centro.</h1>
-    <p class="lema">Una mira (crosshair) superpuesta a cualquier ventana: transparente, que no estorba al ratón y se ajusta a tu gusto. Gratis, sin cuentas y sin publicidad.</p>
+    <p class="lema">Una mira (crosshair) superpuesta a cualquier ventana: transparente, que no estorba al ratón, con temas de color y contador de FPS. Gratis, sin cuentas y sin publicidad.</p>
     <div class="botones">
       <a class="boton neon" href="https://github.com/blamanexd/Mira/releases/latest/download/Mira.exe">Descargar para Windows</a>
       <a class="boton fantasma" href="https://github.com/blamanexd/Mira">Ver el código</a>
     </div>
-    <p class="nota-heroe">Windows 10 u 11 · no requiere instalar nada · versión 1.0</p>
+    <p class="nota-heroe">Windows 10 u 11 · no requiere instalar nada · versión 1.1</p>
   </div>
 </header>
 
@@ -183,14 +183,16 @@
 <section>
   <div class="envoltura">
     <h2><span class="num">02</span>Funciones</h2>
-    <p class="sub">Todo se controla desde un panel pequeño y se recuerda entre sesiones.</p>
+    <p class="sub">Todo se controla desde un panel moderno, con temas de color, y se recuerda entre sesiones.</p>
     <div class="rejilla tarjetas">
       <div class="tarjeta"><h3>Ocho formas</h3><p>Cruz, cruz con punto, punto, círculo, T, chevron, cuadrado y rombo.</p></div>
       <div class="tarjeta"><h3>Color y tamaño</h3><p>Colores neón listos para usar o cualquier color personalizado; tamaño, grosor y separación al gusto.</p></div>
       <div class="tarjeta"><h3>Ajuste fino</h3><p>Desplazamiento X e Y para clavar el centro exacto, y opacidad para que no tape la vista.</p></div>
       <div class="tarjeta"><h3>Contorno</h3><p>Un borde negro opcional que hace visible la mira sobre fondos claros.</p></div>
+      <div class="tarjeta"><h3>Cinco temas</h3><p>OpenCode, Medianoche, Bosque, Ciruela y Claro. Cambia el color del panel sin reiniciar.</p></div>
+      <div class="tarjeta"><h3>Contador de FPS</h3><p>Mide los cuadros que muestra la pantalla y se coloca en la esquina que elijas, sin estorbar la mira.</p></div>
       <div class="tarjeta"><h3>Multi-pantalla</h3><p>Elige en qué monitor aparece cuando tienes más de uno.</p></div>
-      <div class="tarjeta"><h3>Atajo <code>F8</code></h3><p>Muestra u oculta la mira al instante, sin abrir el panel. El icono queda en la bandeja del sistema.</p></div>
+      <div class="tarjeta"><h3>Atajos <code>F8</code> y <code>F7</code></h3><p><code>F8</code> muestra u oculta la mira; <code>F7</code>, el contador de FPS. El icono queda en la bandeja del sistema.</p></div>
     </div>
   </div>
 </section>
@@ -202,8 +204,8 @@
       <li><b>Descarga</b> <code>Mira.exe</code> con el botón de arriba.</li>
       <li><b>Ábrelo.</b> Aparece el panel de ajustes y, encima de todo, la mira.</li>
       <li><b>Ajusta</b> forma, color, tamaño y posición. Cada cambio se ve al momento.</li>
-      <li><b>Pulsa <code>F8</code></b> para mostrarla u ocultarla cuando quieras.</li>
-      <li>Para cerrarla, clic derecho en el icono de la bandeja y <b>Salir</b>.</li>
+      <li><b>Pulsa <code>F8</code></b> para mostrar u ocultar la mira, y <code>F7</code> para el contador de FPS.</li>
+      <li>Para cerrarla, clic derecho en el icono de la bandeja y <b>Salir</b>. Un clic normal en el icono reabre este panel.</li>
     </ol>
     <p class="sub" style="margin-top:18px">La configuración se guarda en <code>%APPDATA%\MiraCrosshair\settings.json</code>. Borrar ese archivo devuelve todo a los valores iniciales.</p>
   </div>
@@ -213,6 +215,7 @@
   <div class="envoltura">
     <h2><span class="num">04</span>Lo que conviene saber</h2>
     <div class="aviso"><b>Pantalla completa exclusiva:</b> Windows no permite dibujar encima de un juego que usa el modo exclusivo. En ese caso, pon el juego en «ventana sin bordes» y la mira aparecerá. Tampoco se dibuja sobre el menú de inicio ni sobre pantallas seguras del sistema.</div>
+    <div class="aviso" style="margin-top:14px"><b>Contador de FPS:</b> mide los cuadros que el escritorio presenta, con la misma vía que usan OBS o las herramientas de captura: no inyecta nada en el juego ni lee su memoria. El valor nunca pasa de los Hz reales de tu monitor y puedes colocarlo en cualquier esquina con <code>F7</code>. Si otra aplicación está capturando esa pantalla, puede mostrar «No disponible».</div>
     <p class="sub" style="margin-top:20px">Mira no lee la memoria de otros programas, no inyecta código, no modifica archivos de juegos y no se conecta a internet: es una ventana transparente más, dibujada por encima. Aun así, cada juego y cada servicio tiene sus propias normas; úsala solo donde esté permitido.</p>
   </div>
 </section>
@@ -253,7 +256,7 @@ pyinstaller Mira.spec</pre>
 
 <footer>
   <div class="envoltura">
-    Mira 1.0 <span class="sep">|</span> Windows 10/11 <span class="sep">|</span> Licencia MIT<br>
+    Mira 1.1 <span class="sep">|</span> Windows 10/11 <span class="sep">|</span> Licencia MIT<br>
     Proyecto independiente: no está afiliado a ningún juego ni a sus fabricantes.
   </div>
 </footer>

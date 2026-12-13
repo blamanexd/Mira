@@ -4,15 +4,17 @@ from __future__ import annotations
 
 import sys
 
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
 from crosshair.config import Settings
 from crosshair.control import ControlPanel
+from crosshair.fps import FpsSampler
 from crosshair.hotkeys import HotkeyManager
 from crosshair.icons import make_icon
 from crosshair.overlay import Overlay
+from crosshair.ventana import traer_al_frente
 
 
 def main() -> int:
@@ -24,6 +26,10 @@ def main() -> int:
     overlay = Overlay(settings)
     panel = ControlPanel(settings, overlay)
 
+    sampler = FpsSampler(settings.screen)
+    overlay.attach_sampler(sampler)
+    panel.attach_sampler(sampler)
+
     icon = make_icon()
     app.setWindowIcon(icon)
 
@@ -33,32 +39,49 @@ def main() -> int:
 
     show_action = QAction("Mostrar panel", menu)
     toggle_action = QAction("Mostrar/ocultar mira  (F8)", menu)
+    fps_action = QAction("Mostrar/ocultar FPS  (F7)", menu)
     quit_action = QAction("Salir", menu)
     menu.addAction(show_action)
     menu.addAction(toggle_action)
+    menu.addAction(fps_action)
     menu.addSeparator()
     menu.addAction(quit_action)
     tray.setContextMenu(menu)
 
     def show_panel() -> None:
+        # Si quedo minimizado o escondido, devolverlo a su estado normal antes
+        # de traerlo al frente; si no, Windows lo deja detras de la otra ventana.
+        panel.setWindowState(panel.windowState() & ~Qt.WindowState.WindowMinimized)
         panel.show()
         panel.raise_()
         panel.activateWindow()
+        traer_al_frente(panel)
 
     show_action.triggered.connect(show_panel)
     toggle_action.triggered.connect(panel.toggle_visible)
+    fps_action.triggered.connect(panel.toggle_fps)
     quit_action.triggered.connect(lambda: app.exit(0))
 
     tray.activated.connect(
-        lambda reason: show_panel() if reason == QSystemTrayIcon.ActivationReason.DoubleClick else None
+        lambda reason: (
+            show_panel()
+            if reason
+            in (
+                QSystemTrayIcon.ActivationReason.Trigger,
+                QSystemTrayIcon.ActivationReason.DoubleClick,
+            )
+            else None
+        )
     )
     tray.show()
 
-    hotkeys = HotkeyManager(app, panel.toggle_visible)
-    hotkeys.register("F8")
+    hotkeys = HotkeyManager(app)
+    hotkeys.register("F8", panel.toggle_visible)
+    hotkeys.register("F7", panel.toggle_fps)
 
     overlay.show()
     panel.show()
+    sampler.start()
 
     if "--smoke-test" in sys.argv:
         smoke_timer = QTimer(app)
@@ -68,7 +91,8 @@ def main() -> int:
         smoke_timer.start()
 
     code = app.exec()
-    hotkeys.unregister()
+    sampler.detener()
+    hotkeys.unregister_all()
     settings.save()
     return code
 

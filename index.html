@@ -39,9 +39,13 @@
   }
   .heroe img.fondo {
     position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: .42; filter: saturate(.9);
+    object-fit: cover; opacity: .55; filter: saturate(.9);
   }
-  .heroe .capa { position: relative; padding: 74px 0 64px; text-align: center; }
+  .heroe::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(11,15,20,.30) 0%, rgba(11,15,20,.62) 55%, rgba(11,15,20,.96) 100%);
+  }
+  .heroe .capa { position: relative; z-index: 1; padding: 74px 0 64px; text-align: center; }
   .marca {
     display: inline-flex; align-items: center; gap: 12px;
     margin-bottom: 18px; padding: 6px 14px 6px 6px;
@@ -81,7 +85,8 @@
   .sub { color: var(--tenue); margin: 0 0 26px; max-width: 720px; }
 
   .rejilla { display: grid; gap: 14px; }
-  .formas { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .formas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 640px) { .formas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .forma {
     background: var(--panel); border: 1px solid var(--borde); border-radius: 12px;
     padding: 16px 10px 12px; text-align: center;

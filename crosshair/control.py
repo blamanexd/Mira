@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
 from .config import FPS_POSITIONS, NEON_COLORS, SHAPES, Settings
 from .themes import THEMES, get_theme, stylesheet
 
-VERSION = "1.1"
+VERSION = "1.2"
 
 
 def _slider_row(minimum: int, maximum: int) -> tuple[QWidget, QSlider, QLabel]:

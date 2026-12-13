@@ -2,24 +2,42 @@
 
 from __future__ import annotations
 
+import math
+
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QBrush, QColor, QPainter, QPen, QPolygonF
 
+# Formas hechas solo con rectángulos: se dibujan sin suavizado y alineadas a la
+# rejilla de píxeles para que un trazo de 1 px salga con su color pleno.
+RECTANGULARES = ("Cruz", "Cruz con punto", "T", "Cuadrado")
+
+
+def _snap(valor: float) -> float:
+    """Redondea a píxel entero (mitad hacia arriba) sin errores de coma flotante."""
+    return float(math.floor(valor + 0.5))
+
 
 def _arm_rects(cx: float, cy: float, size: float, thickness: float, gap: float) -> list[QRectF]:
-    half = thickness / 2
+    t = max(1.0, _snap(thickness))
+    s = max(0.0, _snap(size))
+    g = max(0.0, _snap(gap))
+    x = _snap(cx - t / 2.0)
+    y = _snap(cy - t / 2.0)
     return [
-        QRectF(cx - half, cy - gap - size, thickness, size),  # arriba
-        QRectF(cx - half, cy + gap, thickness, size),  # abajo
-        QRectF(cx - gap - size, cy - half, size, thickness),  # izquierda
-        QRectF(cx + gap, cy - half, size, thickness),  # derecha
+        QRectF(x, y - g - s, t, s),  # arriba
+        QRectF(x, y + t + g, t, s),  # abajo
+        QRectF(x - g - s, y, s, t),  # izquierda
+        QRectF(x + t + g, y, s, t),  # derecha
     ]
 
 
 def draw_crosshair(painter: QPainter, cx: float, cy: float, settings, color: QColor) -> None:
     """Dibuja la mira centrada en (cx, cy)."""
     painter.save()
-    painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+    painter.setRenderHint(
+        QPainter.RenderHint.Antialiasing,
+        settings.shape not in RECTANGULARES,
+    )
 
     passes: list[tuple[QColor, float]] = []
     if settings.outline:
@@ -44,13 +62,13 @@ def _draw_shape(painter: QPainter, cx: float, cy: float, settings, color: QColor
             painter.drawRect(rect)
         if shape == "Cruz con punto":
             radius = max(1.5, thickness * 0.75)
-            painter.drawEllipse(QPointF(cx, cy), radius, radius)
+            painter.drawEllipse(QPointF(_snap(cx), _snap(cy)), radius, radius)
 
     elif shape == "Punto":
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(QBrush(color))
         radius = max(1.5, size / 3)
-        painter.drawEllipse(QPointF(cx, cy), radius, radius)
+        painter.drawEllipse(QPointF(_snap(cx), _snap(cy)), radius, radius)
 
     elif shape == "Círculo":
         _outline_pen(painter, color, thickness)
@@ -59,8 +77,13 @@ def _draw_shape(painter: QPainter, cx: float, cy: float, settings, color: QColor
     elif shape == "T":
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(QBrush(color))
-        painter.drawRect(QRectF(cx - size, cy - gap - thickness, 2 * size, thickness))
-        painter.drawRect(QRectF(cx - thickness / 2, cy, thickness, size + gap))
+        t = max(1.0, _snap(thickness))
+        s = max(0.0, _snap(size))
+        g = max(0.0, _snap(gap))
+        x = _snap(cx)
+        y = _snap(cy)
+        painter.drawRect(QRectF(_snap(x - s), _snap(y - g - t), 2.0 * s, t))
+        painter.drawRect(QRectF(_snap(x - t / 2.0), _snap(y - g), t, s + g))
 
     elif shape == "Chevron":
         _outline_pen(painter, color, thickness)
@@ -69,7 +92,8 @@ def _draw_shape(painter: QPainter, cx: float, cy: float, settings, color: QColor
 
     elif shape == "Cuadrado":
         _outline_pen(painter, color, thickness)
-        painter.drawRect(QRectF(cx - size, cy - size, 2 * size, 2 * size))
+        s = max(1.0, _snap(size))
+        painter.drawRect(QRectF(_snap(cx - s), _snap(cy - s), 2.0 * s, 2.0 * s))
 
     elif shape == "Rombo":
         _outline_pen(painter, color, thickness)

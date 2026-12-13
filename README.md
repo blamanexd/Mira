@@ -6,7 +6,7 @@ contorno, desplazamiento fino, tema del panel y contador de FPS.
 
 - **Página del proyecto:** https://blamanexd.github.io/Mira/
 - **Descargar (Windows 10/11):** https://github.com/blamanexd/Mira/releases/latest/download/Mira.exe
-- **Versión:** 1.1
+- **Versión:** 1.2
 - **Licencia:** MIT
 
 ---
